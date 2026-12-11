@@ -1,0 +1,147 @@
+[
+  {
+    "name": "real-en-30s-window-boundary",
+    "source": "real dictation 2026-10-27, 30.6 s (crosses Whisper's 30 s window); text confirmed by the speaker's own message",
+    "languages": [
+      "english",
+      "portuguese"
+    ],
+    "expected": "Okay, now we are testing the new version and probably we will not get cut in the beginning and in the end. So let's talk a little bit and see what the model will do and okay sounds good to me. This change to fix the cut in the sentence.",
+    "mustContain": [
+      "okay now we are testing",
+      "the cut in the sentence"
+    ],
+    "maxWER": 0.08
+  },
+  {
+    "name": "real-en-glue-run-and-pause",
+    "source": "real dictation 2026-10-27; once came back empty (word-salad filter) and lost 'okay'/'or' (gap between bilingual chunks)",
+    "languages": [
+      "english",
+      "portuguese"
+    ],
+    "expected": "Okay, do we have more changes or fixes that we can do in our project?",
+    "mustContain": [
+      "okay",
+      "changes or fixes",
+      "do in our project"
+    ],
+    "maxWER": 0.1
+  },
+  {
+    "name": "real-en-history-request",
+    "source": "real dictation 2026-10-27; 'to and' is what was transcribed, the spoken words there are unconfirmed",
+    "languages": [
+      "english",
+      "portuguese"
+    ],
+    "expected": "Can you get from our history audios to and cases to improve our end-to-end tests.",
+    "mustContain": [
+      "can you get from our history",
+      "improve our end to end tests"
+    ],
+    "maxWER": 0.2
+  },
+  {
+    "name": "synth-pt-short",
+    "source": "macOS voice Luciana",
+    "languages": [
+      "english",
+      "portuguese"
+    ],
+    "expected": "Olá, vamos marcar a reunião para quinta-feira às três horas da tarde.",
+    "mustContain": [
+      "olá",
+      "vamos marcar a reunião",
+      "horas da tarde"
+    ],
+    "maxWER": 0.15
+  },
+  {
+    "name": "synth-pt-long-pause",
+    "source": "macOS voice Luciana, 1.6 s pause between sentences (forces a bilingual split)",
+    "languages": [
+      "english",
+      "portuguese"
+    ],
+    "expected": "Eu preciso que você revise o relatório de vendas. Depois manda para o financeiro até sexta.",
+    "mustContain": [
+      "relatório de vendas",
+      "financeiro até sexta"
+    ],
+    "maxWER": 0.15
+  },
+  {
+    "name": "synth-mixed-pt-en",
+    "source": "Luciana (pt) + Samantha (en) + Luciana (pt) in one dictation",
+    "languages": [
+      "english",
+      "portuguese"
+    ],
+    "expected": "Eu preciso revisar o pull request before the deploy tomorrow morning e depois falar com o time.",
+    "mustContain": [
+      "pull request",
+      "before the deploy tomorrow",
+      "falar com o time"
+    ],
+    "maxWER": 0.25
+  },
+  {
+    "name": "synth-soft-word-in-pause",
+    "source": "Samantha; the word 'or' at 12% volume alone between two 0.6 s pauses",
+    "languages": [
+      "english",
+      "portuguese"
+    ],
+    "expected": "Do we have more changes or fixes that we can do in our project?",
+    "mustContain": [
+      "more changes",
+      "fixes that we can do in our project"
+    ],
+    "maxWER": 0.2
+  },
+  {
+    "name": "synth-starts-immediately",
+    "source": "Samantha, speech starts at sample 0 and ends 50 ms before the recording; English glue runs",
+    "languages": [
+      "english",
+      "portuguese"
+    ],
+    "expected": "Explain to me what is this Silero model, and how this is the new version.",
+    "mustContain": [
+      "explain to me what is this",
+      "how this is the new version"
+    ],
+    "maxWER": 0.2
+  },
+  {
+    "name": "real-pt-31s-first-token-drop",
+    "source": "real dictation 2026-10-29, trace 20261029-174308-933; Whisper returned only the last sentence while firstTokenLogProbThreshold was -1.15",
+    "languages": [
+      "english",
+      "portuguese"
+    ],
+    "expected": "Cara, na sua visão, qual a melhor maneira pra gente fazer esse link da demanda do confluence do PR com a sessão com os tokens Tanto de maneira manual como de maneira automática, para a gente não perder. Imagina que a gente está conversando em uma sessão, abre outro terminal, daí começa a conversar também e era para estar linkado. Qual é a melhor maneira para a gente implementar essa função?",
+    "mustContain": [
+      "na sua visão",
+      "abre outro terminal",
+      "implementar essa função"
+    ],
+    "maxWER": 0.15
+  },
+  {
+    "name": "real-pt-34s-first-token-drop",
+    "source": "real dictation 2026-10-29, trace 20261029-174203-843; Whisper returned only the last sentence while firstTokenLogProbThreshold was -1.15",
+    "languages": [
+      "english",
+      "portuguese"
+    ],
+    "expected": "Cara, na tua visão, qual que é a melhor maneira para fazer esse link entre demanda no Gira Doc do Confluence, P.R. Hum que a gente implementou com o IA, com a sessão como que você vê qual que é o melhor caminho pra gente não perder também ou abrir um terminal novo E não tá linkado, e era pra tá linkado",
+    "mustContain": [
+      "na tua visão",
+      "melhor caminho",
+      "era pra tá linkado"
+    ],
+    "maxWER": 0.15
+  }
+]
